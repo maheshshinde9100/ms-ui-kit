@@ -54,7 +54,7 @@ const Alert = ({
         <div
             role="alert"
             className={`
-        relative flex items-start gap-4 p-4 rounded-xl border transition-all duration-300
+        ms-panel relative flex items-start gap-4 p-4 rounded-xl border transition-all duration-300
         animate-in fade-in slide-in-from-top-2
         ${variantStyles[variant][styleType]}
         ${className}

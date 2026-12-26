@@ -1,0 +1,318 @@
+.ms-press,
+.ms-key,
+.ms-toggle,
+.ms-ring,
+.ms-slider,
+.ms-stack {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  position: relative;
+  font-family:
+    Inter Variable,
+    system-ui,
+    sans-serif;
+}
+.ms-press,
+.ms-key,
+.ms-slider,
+.ms-toggle {
+  cursor: pointer;
+  transition:
+    transform 0.18s,
+    filter 0.18s,
+    box-shadow 0.18s;
+}
+.ms-press {
+  grid-auto-flow: column;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 16px 25px;
+  border-radius: 15px;
+  background: linear-gradient(#619aff, #3175fc 46%, #1850ea);
+  color: white;
+  border: 1px solid #80b7ff;
+  text-shadow: 0 1px 3px #1244bd;
+  box-shadow:
+    inset 0 2px 4px #ffffff50,
+    inset 0 -2px 4px #0054ed,
+    0 2px #204fd5,
+    0 5px #1036af,
+    0 6px #3661ed,
+    0 12px 18px #0009,
+    0 12px 35px #195cff77;
+}
+.ms-press:hover,
+.ms-key:hover {
+  filter: brightness(1.14);
+  transform: translateY(-2px);
+}
+.ms-press:active,
+.ms-key:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 6px #0004,
+    0 1px 1px #0008;
+}
+.ms-press:disabled,
+.ms-key:disabled,
+.ms-toggle:has(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ms-toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.ms-toggle span {
+  pointer-events: none;
+  width: 102px;
+  height: 54px;
+  border-radius: 40px;
+  background: #393e4b;
+  box-shadow:
+    inset 0 4px 8px #0006,
+    0 1px 1px #ffffff42,
+    0 0 0 5px #10121a,
+    0 3px 0 5px #ffffff26,
+    0 10px 18px #0009;
+  transition: 0.35s;
+}
+.ms-toggle input:checked + span {
+  background: linear-gradient(125deg, #00bd86, #27f5a1);
+  box-shadow:
+    inset 0 4px 9px #004d40aa,
+    inset 0 -2px 5px #9effd4aa,
+    0 0 0 5px #10151a,
+    0 2px 1px 5px #ffffff33,
+    0 8px 20px #0009,
+    0 0 38px #04ed952f;
+}
+.ms-toggle span:before {
+  content: "";
+  display: block;
+  margin: 4px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 25%,
+    white 27%,
+    #edf0f7 62%,
+    #bcc7d7
+  );
+  box-shadow:
+    inset 0 2px 2px white,
+    0 3px 3px #0005,
+    0 6px 10px #0004;
+  transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.25, 1.2);
+}
+.ms-toggle input:checked + span:before {
+  transform: translateX(48px);
+}
+.ms-toggle input:focus-visible + span {
+  outline: 2px solid #6297ff;
+  outline-offset: 7px;
+}
+.ms-ring {
+  width: 118px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#242432, #0e0f17);
+  box-shadow:
+    0 8px 16px #0007,
+    inset 0 1px 2px #ffffff35;
+  color: white;
+}
+.ms-ring svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 10;
+  filter: drop-shadow(0 0 5px #9250ff77);
+}
+.ms-ring strong {
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+.ms-ring small {
+  font-size: 16px;
+  color: #bba9f8;
+}
+.ms-key {
+  min-width: 74px;
+  min-height: 70px;
+  padding: 10px 20px;
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(145deg, #505568, #262834);
+  border-radius: 15px;
+  border: 1px solid #82889d;
+  box-shadow:
+    inset 0 0 6px #ffffff25,
+    0 4px #252939,
+    0 8px #151620,
+    0 9px #535664,
+    0 16px 15px #000a;
+}
+.ms-slider {
+  appearance: none;
+  width: 210px;
+  height: 14px;
+  background: #111521;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 3px 6px #000,
+    0 1px #ffffff45;
+  accent-color: #ff9349;
+}
+.ms-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(#ffcc7e, #ff7435);
+  border: 2px solid #ffbb78;
+  border-radius: 50%;
+  box-shadow:
+    0 3px #a34626,
+    0 5px 10px #0008,
+    0 0 23px #ff843866;
+}
+.ms-stack {
+  width: 320px;
+  height: 280px;
+  perspective: 1100px;
+  filter: drop-shadow(0 25px 24px #004dff45);
+}
+.ms-stack > div {
+  position: absolute;
+  width: 205px;
+  height: 205px;
+  transform-style: preserve-3d;
+  transform: rotateX(57deg) rotateZ(-45deg);
+  transition: transform 0.65s;
+}
+.ms-stack:hover > div {
+  transform: rotateX(51deg) rotateZ(-34deg);
+}
+.ms-stack i {
+  position: absolute;
+  inset: 0;
+  border-radius: 17%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #336bff88, #091f70cc 45%, #2a6eff88);
+  border: 2px solid #699dff;
+  box-shadow:
+    inset 0 0 20px #569bff99,
+    0 2px #8adfff,
+    -2px 4px #2051cc,
+    -5px 7px #092475,
+    -8px 9px #437bff,
+    -10px 11px 2px #091b65,
+    -14px 16px 32px #0040ff99;
+  transition: transform 0.55s;
+}
+.ms-stack i:first-child {
+  transform: translateZ(-65px);
+}
+.ms-stack i:nth-child(2) {
+  background: linear-gradient(135deg, #83c6ffcc, #2c64ffbb 50%, #76dbffcc);
+  box-shadow:
+    inset 0 0 25px #afffff,
+    -2px 3px #cfffff,
+    -5px 6px #356aff,
+    -8px 9px #59cfff,
+    -9px 10px 25px #237fff;
+}
+.ms-stack i:last-child {
+  transform: translateZ(65px);
+  border-color: #b1ddff;
+  background: linear-gradient(
+    150deg,
+    #94ceff 0%,
+    #477fff 28%,
+    #1748ff 65%,
+    #0827b6 100%
+  );
+  box-shadow:
+    inset 0 0 12px #c1eaff,
+    -1px 2px #cdf4ff,
+    -3px 4px #377bff,
+    -6px 7px #123ad0,
+    -9px 10px #08288f,
+    -10px 11px #75baff,
+    -14px 15px 24px #001dba;
+}
+.ms-stack:hover i:last-child {
+  transform: translateZ(78px);
+}
+.ms-stack svg {
+  width: 54%;
+  transform: rotate(45deg);
+  color: white;
+  filter: drop-shadow(-1px 3px 1px #0038cf);
+}
+@media (prefers-reduced-motion: reduce) {
+  [class^="ms-"],
+  [class^="ms-"] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ms-raised,
+.ms-panel {
+  background-image: linear-gradient(
+    165deg,
+    #ffffff1c,
+    transparent 54%,
+    #07102a0a
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff38,
+    0 2px 0 color-mix(in srgb, var(--line-strong) 76%, black),
+    0 6px 12px #02061120;
+}
+button.ms-raised:active {
+  translate: 0 2px;
+  box-shadow: inset 0 1px 4px #0003;
+}
+.ms-panel {
+  box-shadow:
+    inset 0 1px #ffffff20,
+    0 2px 2px #0002,
+    0 12px 26px #0002;
+}
+.ms-inset:not(:focus) {
+  box-shadow:
+    inset 0 2px 4px #0002,
+    0 1px 1px #ffffff1c;
+}
+.ms-stars {
+  filter: drop-shadow(0 2px #975800) drop-shadow(0 5px 6px #ff9c0026);
+}
+.ms-stack i {
+  box-sizing: border-box;
+}
+.ms-toggle span {
+  display: block;
+}
+.ms-ring svg {
+  overflow: visible;
+}
+.ms-stack svg {
+  display: block;
+}

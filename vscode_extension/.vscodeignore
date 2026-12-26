@@ -11,3 +11,6 @@ assets
 public
 icon.svg
 package-lock.json
+
+*.vsix
+componentsData.js

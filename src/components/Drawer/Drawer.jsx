@@ -57,7 +57,7 @@ const Drawer = ({
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
                         className={`fixed ${position === 'right' ? 'right-0' : 'left-0'} ${position === 'top' ? 'top-0' : 'bottom-0'} 
                             ${(position === 'left' || position === 'right') ? 'h-full ' + sizes[size] : 'w-full h-auto'}
-                            bg-surface text-ink z-[1000] flex flex-col overflow-hidden border-line
+                            ms-panel bg-surface text-ink z-[1000] flex flex-col overflow-hidden border-line
                             ${position === 'right' ? 'border-l' : ''}
                             ${position === 'left' ? 'border-r' : ''}
                             ${position === 'top' ? 'border-b' : ''}

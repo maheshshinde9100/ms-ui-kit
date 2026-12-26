@@ -10,7 +10,7 @@ const ThemeToggle = () => {
     <motion.button
       whileTap={{ scale: 0.94 }}
       onClick={toggleTheme}
-      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors duration-300 hover:border-line-strong hover:text-ink"
+      className="ms-raised relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors duration-300 hover:border-line-strong hover:text-ink"
       aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
       title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
     >

@@ -1,21 +1,26 @@
 {
   "name": "ms-ui-kit",
-  "version": "0.3.0",
-  "description": "Reusable React UI components library",
+  "version": "0.4.0",
+  "description": "Interactive React components with 3D controls, layered surfaces and ready-to-use styles",
   "type": "module",
-  "main": "./dist/components/index.js",
-  "module": "./dist/components/index.js",
+  "main": "./lib/components/index.js",
+  "module": "./lib/components/index.js",
   "exports": {
     ".": {
-      "import": "./dist/components/index.js"
+      "types": "./index.d.ts",
+      "import": "./lib/components/index.js"
     },
     "./components/*": {
-      "import": "./dist/components/*/index.js"
-    }
+      "import": "./lib/components/*/index.js"
+    },
+    "./styles.css": "./lib/styles.css"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
-    "dist"
+    "lib",
+    "index.d.ts"
   ],
   "keywords": [
     "react",
@@ -41,13 +46,16 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "analyze": "vite build --mode analyze",
-    "size": "npm run build:lib && du -sh dist/"
+    "size": "npm run build:lib && npm pack --dry-run --ignore-scripts",
+    "build:extension": "vite build --mode webview",
+    "prepack": "npm run build:lib",
+    "test": "npm run build:lib && npm run build:extension && node scripts/test-insert.mjs && node scripts/types.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.36.0",
     "lucide-react": "^0.577.0",
     "prop-types": "^15.8.1",
-    "react-router-dom": "^6.30.3",
+    "react-router-dom": "^7.18.8",
     "react-simple-typewriter": "^5.0.1"
   },
   "peerDependencies": {
@@ -56,18 +64,24 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@fontsource-variable/inter": "^6.0.0",
     "@tailwindcss/vite": "^4.1.17",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "rollup-plugin-visualizer": "^7.0.1",
     "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3",
     "vite": "^7.2.4"
-  }
+  },
+  "types": "./index.d.ts"
 }

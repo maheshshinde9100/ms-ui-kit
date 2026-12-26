@@ -33,7 +33,7 @@ const Progress = ({
           <span className="text-xs font-medium text-ink-soft">{percentage.toFixed(0)}%</span>
         </div>
       )}
-      <div className={`w-full bg-surface-2 rounded-full overflow-hidden ${containerSizes[size]}`}>
+      <div className={`ms-inset w-full bg-surface-2 rounded-full overflow-hidden ${containerSizes[size]}`}>
         <div 
           className={`h-full rounded-full transition-all duration-500 ease-out ${variantClasses[variant]} ${animated ? 'relative overflow-hidden' : ''}`}
           style={{ width: `${percentage}%` }}

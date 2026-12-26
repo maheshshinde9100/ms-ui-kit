@@ -51,7 +51,7 @@ const Badge = ({
     return (
         <span
             className={`
-        inline-flex items-center justify-center gap-1.5
+        ms-raised inline-flex items-center justify-center gap-1.5
         border transition-colors duration-200
         ${isPill ? 'rounded-full' : 'rounded-md'}
         ${sizes[size]}

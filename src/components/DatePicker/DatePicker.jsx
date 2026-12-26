@@ -45,7 +45,7 @@ const DatePicker = ({
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className={`w-full flex items-center gap-3 px-5 py-2.5 bg-surface border rounded-full transition-[border-color,box-shadow] text-left group
+                className={`ms-raised w-full flex items-center gap-3 px-5 py-2.5 bg-surface border rounded-full transition-[border-color,box-shadow] text-left group
                     ${isOpen ? 'border-accent ring-4 ring-accent-soft' : 'border-line hover:border-line-strong'}`}
             >
                 <CalendarIcon size={16} className="text-faint group-hover:text-accent-ink transition-colors" />

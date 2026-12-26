@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../NavigationLink';
 import { Layers, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Avatar from '../Avatar';
@@ -87,9 +87,6 @@ const Navbar = ({
                     <span className="flex items-baseline gap-2">
                         <span className="text-[15px] font-semibold tracking-tight text-ink">
                             {logo}
-                        </span>
-                        <span className="hidden rounded-full border border-line px-1.5 py-px font-mono text-[9px] text-faint sm:inline">
-                            v0.3
                         </span>
                     </span>
                 </Link>

@@ -24,7 +24,7 @@ const Tag = ({
   };
 
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border transition-colors duration-200 ${variants[variant]} ${sizes[size]} ${className}`}>
+    <span className={`ms-raised inline-flex items-center gap-1.5 rounded-full border transition-colors duration-200 ${variants[variant]} ${sizes[size]} ${className}`}>
       {children}
       {closable && (
         <button 

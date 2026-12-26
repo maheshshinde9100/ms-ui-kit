@@ -81,7 +81,7 @@ const Input = ({
                 <input
                     id={inputId}
                     className={`
-            w-full outline-none transition-[border-color,background-color,box-shadow] duration-300
+            ms-inset w-full outline-none transition-[border-color,background-color,box-shadow] duration-300
             placeholder:text-faint
             ${sizes[size]}
             ${variants[variant]}

@@ -51,7 +51,7 @@ const Accordion = ({ items, allowMultiple = false, className = '' }) => {
     };
 
     return (
-        <div className={`bg-surface text-ink rounded-2xl overflow-hidden border border-line ${className}`}>
+        <div className={`ms-panel bg-surface text-ink rounded-2xl overflow-hidden border border-line ${className}`}>
             {items.map((item, index) => (
                 <AccordionItem
                     key={index}

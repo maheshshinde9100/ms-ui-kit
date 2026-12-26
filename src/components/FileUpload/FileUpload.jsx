@@ -67,7 +67,7 @@ const FileUpload = ({
                 />
                 
                 <div className="flex flex-col items-center">
-                    <div className={`grid h-12 w-12 place-items-center rounded-full border transition-colors duration-200
+                    <div className={`ms-raised grid h-12 w-12 place-items-center rounded-full border transition-colors duration-200
                         ${isDragging ? 'border-accent bg-accent text-white' : 'border-line bg-surface-2 text-ink-soft'}`}
                     >
                         <Upload size={20} />

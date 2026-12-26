@@ -55,7 +55,7 @@ const Modal = ({
                         exit={{ opacity: 0, scale: 0.97, y: 12 }}
                         transition={{ type: 'spring', damping: 26, stiffness: 320 }}
                         className={`
-                            relative w-full bg-surface text-ink 
+                            ms-panel relative w-full bg-surface text-ink
                             rounded-2xl border border-line
                             shadow-[0_24px_80px_rgba(10,10,10,0.25)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.6)]
                             flex flex-col overflow-hidden

@@ -53,7 +53,7 @@ const Switch = ({
                     className={`
             ${sizes[size].thumb}
             absolute left-1 top-1
-            bg-paper rounded-full 
+            ms-raised bg-paper rounded-full
             shadow-sm transition-transform duration-300 ease-out
             ${checked ? sizes[size].translate : 'translate-x-0'}
           `}

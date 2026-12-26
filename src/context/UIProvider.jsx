@@ -1,7 +1,7 @@
 import React from 'react';
 import { ThemeProvider } from './ThemeContext';
 import { PluginProvider } from './PluginContext';
-import { ToastProvider } from '../components';
+import { ToastProvider } from '../components/Toast';
 
 const UIProvider = ({ plugins = [], children }) => {
   return (

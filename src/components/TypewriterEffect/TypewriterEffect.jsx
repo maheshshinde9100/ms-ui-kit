@@ -18,7 +18,7 @@ const TypewriterEffect = ({
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (!texts || texts.length === 0) return;
+    if (!texts?.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let timer;
 
@@ -55,7 +55,7 @@ const TypewriterEffect = ({
 
   return (
     <span className={`inline-flex items-center ${className}`}>
-      <span>{displayedText}</span>
+      <span>{typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? texts[0] : displayedText}</span>
       <span className={`animate-pulse ml-0.5 font-light ${cursorClassName}`}>|</span>
     </span>
   );

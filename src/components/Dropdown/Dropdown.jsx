@@ -41,7 +41,7 @@ const Dropdown = ({
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
         className={`
-          flex items-center justify-between w-full px-5 py-2.5 rounded-full border transition-[border-color,box-shadow,background-color] duration-300
+          ms-raised flex items-center justify-between w-full px-5 py-2.5 rounded-full border transition-[border-color,box-shadow,background-color] duration-300
           ${isOpen ? 'border-accent ring-4 ring-accent-soft bg-surface' : 'border-line bg-surface'}
           ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-line-strong cursor-pointer'}
         `}

@@ -39,7 +39,7 @@ const Button = ({
 }) => {
   // Base classes that apply to all buttons
   const baseClasses = `
-    inline-flex items-center justify-center
+    ms-raised inline-flex items-center justify-center
     font-medium font-sans whitespace-nowrap
     transition-[background-color,border-color,color,opacity,transform] duration-200 ease-out
     disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none

@@ -14,12 +14,12 @@ const Rating = ({
   const [hover, setHover] = useState(null);
 
   return (
-    <div className={`flex items-center gap-1 ${className}`}>
+    <div className={`ms-stars flex items-center gap-1 ${className}`}>
       {[...Array(count)].map((_, index) => {
         const ratingValue = index + 1;
         return (
           <button
-            key={index}
+            key={index} aria-label={ratingValue + " stars"} disabled={readonly}
             type="button"
             className={`transition-transform duration-150 ${readonly ? 'cursor-default' : 'hover:scale-125'}`}
             onClick={() => !readonly && onChange && onChange(ratingValue)}

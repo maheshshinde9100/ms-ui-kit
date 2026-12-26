@@ -1,106 +1,93 @@
-import { defineConfig } from "vite"
-import react from "@vitejs/plugin-react"
-import tailwindcss from "@tailwindcss/vite"
-import path from "path"
-
-// Shared externals — these are never bundled into the library output
-const EXTERNALS = [
-  "react",
-  "react-dom",
-  "react/jsx-runtime",
-  "react-router-dom",
-  "framer-motion",
-  "lucide-react",
-  "prop-types",
-]
-
-// Match any sub-path imports from external packages
-const externalPattern = new RegExp(
-  `^(${EXTERNALS.map((e) => e.replace(/[/\\\\]/g, "[\\\\/]")).join("|")})([\\/].*)?$`
-)
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import path from "node:path";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { catalog } from "./src/catalog.js";
+import manifest from "./package.json";
 
 export default defineConfig(async ({ mode }) => {
-  const isVercel = process.env.VERCEL === "1"
-  const isAnalyze = mode === "analyze"
-  const isLib = mode === "lib" || isAnalyze
-
-  // ─── Vercel deployment (full app) ───────────────────────────────────
-  if (isVercel) {
+  const plugins = [react(), tailwindcss()];
+  if (mode === "webview") {
+    plugins.push({
+      name: "component-catalog",
+      generateBundle() {
+        const source = readFileSync("src/examples.jsx", "utf8").replaceAll(
+          "\r",
+          "",
+        );
+        const items = catalog(source);
+        if (
+          !items.length ||
+          items.length !== source.split("export function ").length - 1
+        )
+          this.error("Invalid example catalog");
+        this.emitFile({
+          type: "asset",
+          fileName: "catalog.json",
+          source: JSON.stringify(items),
+        });
+        this.emitFile({
+          type: "asset",
+          fileName: "Inter-LICENSE.txt",
+          source: readFileSync(
+            "node_modules/@fontsource-variable/inter/LICENSE",
+          ),
+        });
+      },
+    });
     return {
-      plugins: [react(), tailwindcss()],
+      plugins,
+      publicDir: false,
+      base: "./",
       build: {
-        outDir: "dist",
-      },
-    }
-  }
-
-  // ─── Local dev / default build (full app) ──────────────────────────
-  if (!isLib) {
-    return {
-      plugins: [react(), tailwindcss()],
-      build: {
-        outDir: "dist",
-      },
-    }
-  }
-
-  // ─── Library build (npm package) ───────────────────────────────────
-  const plugins = [react(), tailwindcss()]
-
-  if (isAnalyze) {
-    // Loaded on demand so the dev server doesn't require the analyzer install
-    const { visualizer } = await import("rollup-plugin-visualizer");
-    plugins.push(
-      visualizer({
-        filename: "dist/stats.html",
-        open: true,
-        gzipSize: true,
-        brotliSize: true,
-        template: "treemap",
-      })
-    )
-  }
-
-  return {
-    plugins,
-    build: {
-      lib: {
-        entry: path.resolve(__dirname, "src/components/index.js"),
-        formats: ["es"],
-      },
-      rollupOptions: {
-        // Mark all peer/external deps as external
-        external: (id) => externalPattern.test(id),
-        output: {
-          // Preserve the component module structure so consumers can
-          // cherry-pick individual components and bundlers can tree-shake
-          // unused ones automatically.
-          preserveModules: true,
-          preserveModulesRoot: "src",
-          entryFileNames: "[name].js",
-
-          globals: {
-            react: "React",
-            "react-dom": "ReactDOM",
-            "react/jsx-runtime": "jsxRuntime",
+        outDir: "vscode_extension/media",
+        rollupOptions: {
+          input: "src/main.jsx",
+          output: {
+            entryFileNames: "gallery.js",
+            assetFileNames: "[name][extname]",
           },
         },
       },
-
-      // Use esbuild for fast, compact minification
-      minify: "esbuild",
-      target: "es2020",
-
-      // Eliminate dead code more aggressively
-      commonjsOptions: {
-        transformMixedEsModules: true,
-      },
-
-      // Generate source maps for debugging (consumers can opt-in)
-      sourcemap: true,
-
-      // Report compressed sizes in terminal output
-      reportCompressedSize: true,
-    },
+    };
   }
-})
+  if (!["lib", "analyze"].includes(mode)) return { plugins };
+  if (mode === "analyze") {
+    const { visualizer } = await import("rollup-plugin-visualizer");
+    plugins.push(
+      visualizer({ filename: "stats.html", open: true, gzipSize: true }),
+    );
+  }
+  const deps = Object.keys({
+    ...manifest.dependencies,
+    ...manifest.peerDependencies,
+  });
+  return {
+    plugins,
+    publicDir: false,
+    build: {
+      outDir: "lib",
+      lib: {
+        entry: [
+          path.resolve("src/components/index.js"),
+          ...readdirSync("src/components")
+            .map((name) => path.resolve("src/components", name, "index.js"))
+            .filter(existsSync),
+        ],
+        formats: ["es"],
+        cssFileName: "styles",
+      },
+      rollupOptions: {
+        external: (id) =>
+          deps.some((dep) => id === dep || id.startsWith(dep + "/")),
+        output: {
+          preserveModules: true,
+          preserveModulesRoot: "src",
+          entryFileNames: "[name].js",
+        },
+      },
+      target: "es2020",
+    },
+  };
+});

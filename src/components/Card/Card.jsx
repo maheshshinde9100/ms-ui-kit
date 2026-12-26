@@ -45,7 +45,7 @@ const Card = ({
 
   // Elevation styles — kept almost flat on purpose
   const elevationClasses = elevated
-    ? 'shadow-[0_1px_2px_rgba(10,10,10,0.04)]'
+    ? 'ms-panel shadow-[0_1px_2px_rgba(10,10,10,0.04)]'
     : 'shadow-none';
 
   // Rounded styles

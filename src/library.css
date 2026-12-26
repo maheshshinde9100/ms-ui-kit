@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./tokens.css";
+@import "./depth.css";
+@source "./components";
+@source "./context";
+@layer base {
+  :where([class^="ms-"], [class^="ms-"] *) {
+    box-sizing: border-box;
+  }
+  :where(button[class^="ms-"]) {
+    font: inherit;
+    cursor: pointer;
+  }
+}

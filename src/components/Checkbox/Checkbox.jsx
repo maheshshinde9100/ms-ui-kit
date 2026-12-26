@@ -14,7 +14,7 @@ const Checkbox = ({
       <span className="relative mt-0.5 flex h-5 items-center">
         <input
           type="checkbox"
-          className="peer m-0 h-[18px] w-[18px] appearance-none rounded-[5px] border border-line-strong bg-surface transition-colors duration-200 checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-surface-2"
+          className="ms-raised peer m-0 h-[18px] w-[18px] appearance-none rounded-[5px] border border-line-strong bg-surface transition-colors duration-200 checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-surface-2"
           checked={checked}
           onChange={onChange}
           disabled={disabled}

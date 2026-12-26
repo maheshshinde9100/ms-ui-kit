@@ -42,7 +42,7 @@ const Avatar = ({
 
     const baseClasses = `
     relative flex items-center justify-center overflow-hidden flex-shrink-0
-    bg-surface-2
+    ms-raised bg-surface-2
     text-ink-soft font-semibold
     ${sizes[size]}
     ${shape === 'circle' ? 'rounded-full' : 'rounded-2xl'}

@@ -29,3 +29,9 @@ vscode_extension/ms-ui-kit-1.0.3.vsix
 
 # Linting artifacts (run-time generated, not committed)
 lint_report.json
+/lib/
+*.tgz
+*.vsix
+vscode_extension/media/
+!public/releases/*.tgz
+!public/releases/*.vsix

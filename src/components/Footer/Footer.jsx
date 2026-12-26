@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layers } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from '../NavigationLink';
 
 const Footer = ({
   logoText = "ms-ui-kit",

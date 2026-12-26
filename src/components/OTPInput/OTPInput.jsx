@@ -214,7 +214,7 @@ const OTPInput = ({
                         onKeyDown={(e) => handleKeyDown(index, e)}
                         onPaste={handlePaste}
                         className={`
-              outline-none transition-[border-color,box-shadow,background-color] duration-200 text-ink
+              ms-inset outline-none transition-[border-color,box-shadow,background-color] duration-200 text-ink
               placeholder:text-faint
               ${sizes[size]}
               ${variants[variant]}

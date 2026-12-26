@@ -13,7 +13,7 @@ const Textarea = ({
 }) => {
   const baseClasses = `
     w-full px-4 py-3 rounded-xl
-    bg-surface 
+    ms-inset bg-surface
     border transition-[border-color,box-shadow] duration-200
     focus:outline-none focus:ring-4
     text-ink text-sm

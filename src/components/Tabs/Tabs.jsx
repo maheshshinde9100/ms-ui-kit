@@ -39,7 +39,7 @@ const Tabs = ({
             {activeTab === tab.id && (
               <motion.div
                 layoutId="activeTab"
-                className={`absolute inset-0 z-0 ${variant === 'pill' ? `rounded-full ${colors[activeColor]}` : `border-b-2 border-current bottom-[-1px] left-0 right-0 h-0.5 ${textColors[activeColor]}`}`}
+                className={`absolute inset-0 z-0 ${variant === 'pill' ? `ms-raised rounded-full ${colors[activeColor]}` : `border-b-2 border-current bottom-[-1px] left-0 right-0 h-0.5 ${textColors[activeColor]}`}`}
                 transition={{ type: "spring", bounce: 0.15, duration: 0.55 }}
               />
             )}

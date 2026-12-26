@@ -1,92 +1,14 @@
-# MS UI KIT - VSCode Extension
+# MS UI Kit for Visual Studio Code
 
-Official VSCode extension for [ms-ui-kit](https://www.npmjs.com/package/ms-ui-kit) - the professional React component library. Insert components directly at your cursor position with just a few clicks!
+Browse 41 working React examples in an offline gallery. Try the controls, inspect their source and add them to a JSX or TSX file.
 
-## Prerequisites
+1. Open the gallery and choose Install to copy the npm command for version 0.4.0. Run it in your React project.
+2. Place a single cursor between JSX tags, or open an empty JSX or TSX file.
+3. Run **MS UI KIT: Insert Component** from the Command Palette.
+4. Search or filter the gallery. Choose **Insert** on a card.
 
-Install ms-ui-kit first with: `npm install ms-ui-kit`
+In an existing component the extension inserts a JSX tag, appends a reusable example function and adds the required imports. In an empty file it creates a default export. One undo restores the editor. Review the generated code if you use custom import aliases or a framework that separates server and client components.
 
-## Installation
+The extension targets the file you opened it from. To change files, run the command from the new editor. It never runs npm in your workspace.
 
-Install from the VSCode Marketplace: [https://marketplace.visualstudio.com/items?itemName=maheshshinde9100.ms-ui-kit](https://marketplace.visualstudio.com/items?itemName=maheshshinde9100.ms-ui-kit)
-
-## Features
-
-- Lightning-fast Component Insertion: Insert any MS-UI-KIT component directly at your cursor position
-- Complete Component Library: Access all 39+ MS-UI-KIT components
-- Smart Search: Quick search and filter components by name
-- Optimized for React: Works with .jsx and .tsx files
-- Clean UI: Simple and intuitive quick pick menu
-- No Dependencies: Pure JavaScript implementation
-
-## Components Included
-
-- Accordion
-- Alert
-- Avatar
-- Badge
-- Breadcrumb
-- Button
-- Card
-- CardBody
-- CardFooter
-- CardHeader
-- CardMedia
-- Checkbox
-- CommandPalette
-- DataTable
-- DatePicker
-- Drawer
-- Dropdown
-- EmptyState
-- FileUpload
-- Footer
-- Input
-- Modal
-- Navbar
-- OTPInput
-- Pagination
-- Progress
-- Rating
-- Skeleton
-- Spinner
-- Stepper
-- Switch
-- Tabs
-- Tag
-- Textarea
-- ThemeToggle
-- Timeline
-- Toast
-- Tooltip
-- TypewriterEffect
-
-## Usage
-
-1. Open any React file (.jsx or .tsx) in VSCode
-2. Place your cursor where you want to add a component
-3. Open the Command Palette (Ctrl+Shift+P on Windows/Linux, Cmd+Shift+P on macOS)
-4. Type "MS UI KIT: Insert Component" and select it
-5. Choose your desired component from the list
-6. The component code will be automatically inserted at your cursor position!
-
-## Requirements
-
-- VSCode 1.74.0 or higher
-- A React/JavaScript project with ms-ui-kit installed
-
-## Author
-
-Mahesh Shinde
-
-## Links
-
-- Portfolio: [https://maheshshinde-dev.vercel.app/](https://maheshshinde-dev.vercel.app/)
-- GitHub: [https://github.com/maheshshinde9100](https://github.com/maheshshinde9100)
-- LinkedIn: [https://www.linkedin.com/in/maheshshinde9100](https://www.linkedin.com/in/maheshshinde9100)
-- npm Package: [https://www.npmjs.com/package/ms-ui-kit](https://www.npmjs.com/package/ms-ui-kit)
-- Project Repository: [https://github.com/maheshshinde9100/ms-ui-kit](https://github.com/maheshshinde9100/ms-ui-kit)
-
-## License
-
-MIT
+[Source and issues](https://github.com/maheshshinde9100/ms-ui-kit)

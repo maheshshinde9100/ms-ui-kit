@@ -1,8 +1,8 @@
 {
   "name": "ms-ui-kit",
   "displayName": "MS UI KIT",
-  "description": "Professional React component library extension - insert components directly at your cursor (from ms-ui-kit npm package)",
-  "version": "1.0.3",
+  "description": "Preview interactive MS UI Kit React components and insert working JSX or TSX examples with imports.",
+  "version": "1.1.0",
   "publisher": "maheshshinde9100",
   "author": {
     "name": "Mahesh Shinde",
@@ -37,32 +37,19 @@
     "tailwind",
     "ms-ui-kit"
   ],
-  "activationEvents": [
-    "onStartupFinished"
-  ],
+  "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "ms-ui-kit.insertComponent",
-        "title": "MS UI KIT: Insert Component",
-        "icon": {
-          "light": "assets/icon-light.png",
-          "dark": "assets/icon-dark.png"
-        }
+        "title": "MS UI KIT: Insert Component"
       }
-    ],
-    "menus": {
-      "commandPalette": [
-        {
-          "command": "ms-ui-kit.insertComponent",
-          "when": "editorLangId == javascriptreact || editorLangId == typescriptreact"
-        }
-      ]
-    }
+    ]
   },
   "scripts": {
-    "lint": "eslint ."
+    "vscode:prepublish": "npm --prefix .. run build:extension",
+    "lint": "eslint extension.js insert.js"
   },
   "devDependencies": {
     "@types/vscode": "^1.74.0",
