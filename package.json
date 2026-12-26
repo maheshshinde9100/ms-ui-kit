@@ -1,6 +1,6 @@
 {
   "name": "ms-ui-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Interactive React components with 3D controls, layered surfaces and ready-to-use styles",
   "type": "module",
   "main": "./lib/components/index.js",
@@ -80,6 +80,7 @@
     "react-dom": "^19.2.8",
     "rollup-plugin-visualizer": "^7.0.1",
     "tailwindcss": "^4.1.17",
+    "three": "^0.188.0",
     "typescript": "^5.9.3",
     "vite": "^7.2.4"
   },

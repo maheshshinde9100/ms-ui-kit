@@ -7,7 +7,7 @@ React components with layered surfaces, interactive previews and copyable exampl
 Use React 18 or later. Import the CSS once in your app. It includes the utility classes the components use.
 
 ```sh
-npm install https://raw.githubusercontent.com/maheshshinde9100/ms-ui-kit/main/public/releases/ms-ui-kit-0.4.0.tgz
+npm install https://raw.githubusercontent.com/maheshshinde9100/ms-ui-kit/main/public/releases/ms-ui-kit-0.5.0.tgz
 ```
 
 ```jsx
@@ -25,7 +25,9 @@ export default function Settings() {
 }
 ```
 
-## Components in 0.4.0
+## Components in 0.5.0
+
+The gallery now has 60 examples. The new instruments include RotaryKnob, FlipClock, RockerSwitch, AudioMixer, StepCounter, SegmentControl, AnalogMeter, Transport, PinPad, Compass, BatteryGauge, Stopwatch, SpringPad, TapeMeasure, StatusLamp, FanControl, LevelMeter, DialLock and AnalogClock. Use defaultValue and onChange for the knob, compass and tape measure. The display meters take a value from 0 to 100. The website loads Three.js separately for the draggable sculptures. The component package has no WebGL dependency.
 
 | Component | Usage |
 | --- | --- |

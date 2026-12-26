@@ -1,30 +1,156 @@
 import * as React from "react";
 import * as UI from "./components";
 
+// Inputs
+export function RotaryKnobExample() {
+  return <UI.RotaryKnob />;
+}
+
+// Display
+export function FlipClockExample() {
+  return <UI.FlipClock />;
+}
+
+// Inputs
+export function RockerSwitchExample() {
+  return <UI.RockerSwitch />;
+}
+
+// Inputs
+export function AudioMixerExample() {
+  return <UI.AudioMixer />;
+}
+
+// Inputs
+export function StepCounterExample() {
+  return <UI.StepCounter />;
+}
+
+// Inputs
+export function SegmentControlExample() {
+  return <UI.SegmentControl />;
+}
+
+// Feedback
+export function AnalogMeterExample() {
+  const [level, setLevel] = React.useState(68);
+  return (
+    <button
+      type="button"
+      aria-label="Change level"
+      onClick={() => setLevel((level + 20) % 101)}
+    >
+      <UI.AnalogMeter value={level} />
+    </button>
+  );
+}
+
+// Actions
+export function TransportExample() {
+  const [track, setTrack] = React.useState(1);
+  return (
+    <div style={{ display: "grid", gap: 16, textAlign: "center" }}>
+      <UI.Transport
+        onChange={(action) => {
+          if (action === "previous") setTrack((n) => (n === 1 ? 8 : n - 1));
+          if (action === "next") setTrack((n) => (n % 8) + 1);
+        }}
+      />
+      <output>Track 0{track}</output>
+    </div>
+  );
+}
+
+// Inputs
+export function PinPadExample() {
+  return <UI.PinPad />;
+}
+
+// Display
+export function CompassExample() {
+  return <UI.Compass />;
+}
+
+// Feedback
+export function BatteryGaugeExample() {
+  const [level, setLevel] = React.useState(68);
+  return (
+    <button
+      type="button"
+      aria-label="Change level"
+      onClick={() => setLevel((level + 20) % 101)}
+    >
+      <UI.BatteryGauge value={level} />
+    </button>
+  );
+}
+
+// Actions
+export function StopwatchExample() {
+  return <UI.Stopwatch />;
+}
+
+// Actions
+export function SpringPadExample() {
+  return <UI.SpringPad />;
+}
+
+// Inputs
+export function TapeMeasureExample() {
+  return <UI.TapeMeasure />;
+}
+
+// Feedback
+export function StatusLampExample() {
+  const [index, setIndex] = React.useState(2);
+  return (
+    <button
+      type="button"
+      aria-label="Cycle status"
+      onClick={() => setIndex((index + 1) % 3)}
+    >
+      <UI.StatusLamp
+        status={index === 0 ? "error" : index === 1 ? "waiting" : "ready"}
+      />
+    </button>
+  );
+}
+
+// Actions
+export function FanControlExample() {
+  return <UI.FanControl />;
+}
+
+// Feedback
+export function LevelMeterExample() {
+  const [level, setLevel] = React.useState(68);
+  return (
+    <button
+      type="button"
+      aria-label="Change level"
+      onClick={() => setLevel((level + 20) % 101)}
+    >
+      <UI.LevelMeter value={level} />
+    </button>
+  );
+}
+
+// Inputs
+export function DialLockExample() {
+  return <UI.DialLock />;
+}
+
+// Display
+export function AnalogClockExample() {
+  return <UI.AnalogClock />;
+}
+
 // Actions
 export function DepthButtonExample() {
   const [done, setDone] = React.useState(false);
   return (
     <UI.DepthButton onClick={() => setDone(!done)}>
-      {done ? (
-        "✓ Saved"
-      ) : (
-        <>
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z" />
-          </svg>
-          Save changes
-        </>
-      )}
+      {done ? "Saved" : "Save changes"}
     </UI.DepthButton>
   );
 }
@@ -36,7 +162,16 @@ export function DepthSwitchExample() {
 
 // Feedback
 export function ProgressRingExample() {
-  return <UI.ProgressRing value={72} />;
+  const [level, setLevel] = React.useState(72);
+  return (
+    <button
+      type="button"
+      aria-label="Change level"
+      onClick={() => setLevel((level + 20) % 101)}
+    >
+      <UI.ProgressRing value={level} />
+    </button>
+  );
 }
 
 // Actions

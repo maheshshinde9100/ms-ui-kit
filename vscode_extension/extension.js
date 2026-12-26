@@ -70,7 +70,7 @@ function activate(context) {
         if (success) {
           await vscode.window.showTextDocument(doc, editor.viewColumn);
           vscode.window.setStatusBarMessage(
-            "Inserted " + item.name + " · Requires ms-ui-kit 0.4.0 or later",
+            "Inserted " + item.name + " · Requires ms-ui-kit 0.5.0 or later",
             5000,
           );
         } else

@@ -3,7 +3,7 @@ import { transformSync } from "esbuild";
 import { insertion } from "../vscode_extension/insert.js";
 import items from "../vscode_extension/media/catalog.json" with { type: "json" };
 import * as kit from "ms-ui-kit";
-assert.ok(items.length >= 41);
+assert.ok(items.length >= 60);
 for (const item of items) {
   for (const [, name] of item.body.matchAll(/UI\.(\w+)/g))
     assert.ok(kit[name], name);

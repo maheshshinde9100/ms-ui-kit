@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, MemoryRouter } from "react-router-dom";
 import {
-  Box,
-  Layers,
-  ArrowUpRight,
+  Maximize2,
+  Download,
   Search,
   LayoutGrid,
   List,
@@ -18,7 +17,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { UIProvider, LayerStack } from "./components";
+import { UIProvider } from "./components";
 import { useTheme } from "./context/ThemeContext";
 import * as examples from "./examples";
 import source from "./examples.jsx?raw";
@@ -26,16 +25,42 @@ import { catalog } from "./catalog";
 import { version } from "../package.json";
 import "@fontsource-variable/inter";
 
+import Sculpture from "./Sculpture";
 import "./studio.css";
 
 const components = catalog(source.replaceAll("\r", ""));
-const categories = ["All", ...new Set(components.map((item) => item.category))];
+const order = [
+  "RotaryKnob",
+  "DepthSwitch",
+  "FlipClock",
+  "AudioMixer",
+  "Transport",
+  "AnalogMeter",
+  "RockerSwitch",
+  "Keycap",
+  "Compass",
+  "StepCounter",
+  "AnalogClock",
+  "SpringPad",
+];
+components.sort(
+  (a, b) =>
+    (order.indexOf(a.name) + 1 || 100) - (order.indexOf(b.name) + 1 || 100),
+);
+const categories = [
+  "All",
+  "Inputs",
+  "Actions",
+  "Display",
+  "Feedback",
+  "Navigation",
+  "Overlays",
+];
 const host = window.acquireVsCodeApi?.();
 const archive = `https://raw.githubusercontent.com/maheshshinde9100/ms-ui-kit/main/public/releases/ms-ui-kit-${version}.tgz`;
 const install = "npm install " + archive;
 const repo = "https://github.com/maheshshinde9100/ms-ui-kit";
-const marketplace =
-  "https://marketplace.visualstudio.com/items?itemName=maheshshinde9100.ms-ui-kit";
+const extensionUrl = "/releases/ms-ui-kit-1.2.0.vsix";
 const title = (name) =>
   name.replace(/([a-z])([A-Z])/g, "$1 $2").replace("OTPInput", "OTP Input");
 function CopyButton({ value, label = "Copy code", compact = false }) {
@@ -65,7 +90,26 @@ function CopyButton({ value, label = "Copy code", compact = false }) {
 function Example({ item }) {
   const Preview = examples[item.name + "Example"];
   return (
-    <div className={"stage demo-" + item.name}>
+    <div
+      className={"stage demo-" + item.name}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || e.buttons) return;
+        const el = e.currentTarget,
+          r = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--pitch",
+          (0.5 - (e.clientY - r.top) / r.height) * 11 + "deg",
+        );
+        el.style.setProperty(
+          "--yaw",
+          ((e.clientX - r.left) / r.width - 0.5) * 14 + "deg",
+        );
+      }}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty("--pitch");
+        e.currentTarget.style.removeProperty("--yaw");
+      }}
+    >
       <div className="sample">
         <Preview />
       </div>
@@ -133,7 +177,7 @@ function Panel({ item, close }) {
                 <a href={`/releases/ms-ui-kit-${version}.tgz`} download>
                   Download npm package
                 </a>
-                <a href="/releases/ms-ui-kit-1.1.0.vsix" download>
+                <a href={extensionUrl} download>
                   Download VS Code extension
                 </a>
               </p>
@@ -218,7 +262,9 @@ function Studio() {
         <header className="wrap">
           <button className="brand" onClick={reset}>
             <span>
-              <Box />
+              <svg viewBox="0 0 40 32" fill="currentColor">
+                <path d="M0 30 9 2h8L8 30zm11 0L20 2h8L19 30zm11 0L31 2h8L30 30z" />
+              </svg>
             </span>
             MS UI Kit
           </button>
@@ -228,8 +274,12 @@ function Studio() {
             </button>
             <button onClick={() => open({ docs: true })}>Docs</button>
             {!host && (
-              <a href={marketplace} target="_blank" rel="noreferrer">
-                VS Code <ArrowUpRight />
+              <a
+                href={extensionUrl}
+                download
+                title="Download VS Code extension"
+              >
+                VS Code <Download />
               </a>
             )}
           </nav>
@@ -262,37 +312,18 @@ function Studio() {
         </header>
       </div>
       <main className="wrap">
-        <div
-          className="hero"
-          onPointerMove={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty(
-              "--tilt",
-              ((e.clientX - r.left) / r.width - 0.5) * 20 + "deg",
-            );
-          }}
-        >
-          <div className="art" aria-hidden="true">
-            <div className="mesh" />
-            <b />
-            <b />
-            <b />
-            <b />
-            <b />
-            <b />
-            <div className="float">
-              <LayerStack />
-            </div>
-          </div>
+        <div className="hero">
+          {!host && <Sculpture />}
           <div className="intro">
-            <span className="version">
-              <i />v{version}
-            </span>
+            <div className="version">
+              <i /> React UI Kit <span>/</span> v{version}
+            </div>
             <h1>
-              Component <span>Library</span>
+              Components<span>.</span>
             </h1>
             <p>
-              Interactive 3D components for React. Preview, copy, and build.
+              {components.length} interactive components for React. Try them,
+              then copy the code.
             </p>
             <label className="find">
               <Search />
@@ -315,9 +346,7 @@ function Studio() {
                 aria-pressed={category === c}
                 onClick={() => select(c)}
               >
-                {c === "All" && <Layers />}
                 {c}
-                {c === "All" && <small>{components.length}</small>}
               </button>
             ))}
           </div>
@@ -337,12 +366,16 @@ function Studio() {
         <div className={list ? "shelf rows" : "shelf"}>
           {filtered.map((item) => (
             <article key={item.name}>
+              <button
+                className="expand tool"
+                aria-label={"Expand " + item.name}
+                onClick={() => open(item)}
+              >
+                <Maximize2 />
+              </button>
               <Example item={item} />
               <footer>
-                <button onClick={() => open(item)}>
-                  {title(item.name)}
-                  <ArrowUpRight />
-                </button>
+                <button onClick={() => open(item)}>{title(item.name)}</button>
                 {host ? (
                   <Insert item={item} />
                 ) : (

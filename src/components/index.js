@@ -53,3 +53,4 @@ export { default as CustomCursor } from "./CustomCursor/CustomCursor";
 export { default as CursorSelector } from "./CustomCursor/CursorSelector";
 export * from "./Depth";
 import "../library.css";
+export * from "./Instruments";

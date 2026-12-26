@@ -262,3 +262,39 @@ export const CursorSelector: View<{
   currentStyle?: string;
   onStyleChange?: (style: string) => void;
 }>;
+type NumericControl = {
+  defaultValue?: number;
+  onChange?: (value: number) => void;
+};
+export const RotaryKnob: ComponentType<NumericControl & Label>;
+export const Compass: ComponentType<NumericControl>;
+export const TapeMeasure: ComponentType<NumericControl>;
+export const FlipClock: ComponentType,
+  AnalogClock: ComponentType,
+  Stopwatch: ComponentType;
+export const RockerSwitch: ComponentType<
+  Label & { defaultOn?: boolean; onChange?: (value: boolean) => void }
+>;
+export const AudioMixer: ComponentType<{
+  onChange?: (channels: number[]) => void;
+}>;
+export const DialLock: ComponentType<{ onChange?: (digits: number[]) => void }>;
+export const StepCounter: ComponentType<
+  NumericControl & { min?: number; max?: number }
+>;
+export const SegmentControl: ComponentType<{
+  options?: string[];
+  onChange?: (option: string) => void;
+}>;
+export const AnalogMeter: ComponentType<Label & { value?: number }>;
+export const BatteryGauge: ComponentType<{ value?: number }>;
+export const LevelMeter: ComponentType<{ value?: number }>;
+export const Transport: ComponentType<{
+  onChange?: (value: "previous" | "play" | "pause" | "next") => void;
+}>;
+export const PinPad: ComponentType<{ onComplete?: (pin: string) => void }>;
+export const SpringPad: ComponentType<Label & { onPress?: () => void }>;
+export const StatusLamp: ComponentType<{
+  status?: "error" | "waiting" | "ready";
+}>;
+export const FanControl: ComponentType<{ onChange?: (speed: number) => void }>;

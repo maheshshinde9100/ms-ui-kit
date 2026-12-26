@@ -30,11 +30,11 @@ try {
   await page.goto("http://gallery.local");
   await page.locator(".ms-press").first().waitFor();
   await page.screenshot({ path: "dist/webview.png" });
-  assert.equal(await page.locator("article").count(), 41);
+  assert.equal(await page.locator("article").count(), 60);
   await page.getByText("Insert", { exact: true }).first().click();
   assert.deepEqual(await page.evaluate(() => window.message), {
     type: "insert",
-    name: "DepthButton",
+    name: "RotaryKnob",
   });
   console.log("Webview rendered with CSP and sent the expected insert message");
 } finally {

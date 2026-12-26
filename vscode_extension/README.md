@@ -1,8 +1,8 @@
 # MS UI Kit for Visual Studio Code
 
-Browse 41 working React examples in an offline gallery. Try the controls, inspect their source and add them to a JSX or TSX file.
+Browse 60 working React examples in an offline gallery. Try the controls, inspect their source and add them to a JSX or TSX file.
 
-1. Open the gallery and choose Install to copy the npm command for version 0.4.0. Run it in your React project.
+1. Open the gallery and choose Install to copy the npm command for version 0.5.0. Run it in your React project.
 2. Place a single cursor between JSX tags, or open an empty JSX or TSX file.
 3. Run **MS UI KIT: Insert Component** from the Command Palette.
 4. Search or filter the gallery. Choose **Insert** on a card.

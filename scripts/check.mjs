@@ -16,13 +16,33 @@ try {
   await page.waitForTimeout(700);
   await page.screenshot({ path: "dist/desktop.png" });
   if (
-    (await page.locator("article").count()) !== 41 ||
+    (await page.locator("article").count()) !== 60 ||
     (await page
       .locator(".ms-press")
       .first()
       .evaluate((el) => getComputedStyle(el).boxShadow === "none"))
   )
     throw Error("Missing examples or styles");
+  await page.getByLabel("Next shape").click();
+  await page.getByLabel("Next shape").click();
+  await page.getByLabel("Pause motion").click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "dist/cube.png" });
+  const knob = page.getByRole("slider", { name: "Gain" });
+  await knob.press("ArrowRight");
+  if ((await knob.inputValue()) !== "66") throw Error("Keyboard dial");
+  const rect = await knob.boundingBox();
+  await page.mouse.move(rect.x + rect.width / 2, rect.y + 4);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + rect.width - 4, rect.y + rect.height / 2, {
+    steps: 5,
+  });
+  await page.mouse.up();
+  if (Math.abs(Number(await knob.inputValue()) - 83) > 4)
+    throw Error("Pointer dial: " + (await knob.inputValue()));
+  await page.getByLabel("Previous shape").click();
+  await page.getByLabel("Previous shape").click();
+  await page.getByLabel("Play motion").click();
   await page.setViewportSize({ width: 390, height: 850 });
   await page.screenshot({ path: "dist/mobile.png" });
   console.log(

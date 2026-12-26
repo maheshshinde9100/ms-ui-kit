@@ -35,11 +35,11 @@ export function ProgressRing({ value = 72, label = "Progress" }) {
       <svg viewBox="0 0 120 120">
         <defs>
           <linearGradient id={id} x2="1" y2="1">
-            <stop stopColor="#7351ff" />
-            <stop offset="1" stopColor="#e4baff" />
+            <stop stopColor="#f64b00" />
+            <stop offset="1" stopColor="#ffa360" />
           </linearGradient>
         </defs>
-        <circle cx="60" cy="60" r="50" stroke="#252435" />
+        <circle cx="60" cy="60" r="50" stroke="#353532" />
         <circle
           cx="60"
           cy="60"
